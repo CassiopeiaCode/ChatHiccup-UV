@@ -1,0 +1,39 @@
+[project]
+name = "voice-chat"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "CassiopeiaCode", email = "i@5i.gs" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "aiohttp>=3.13.3",
+    "edge-tts>=7.2.7",
+    "fastapi>=0.128.0",
+    "tqdm>=4.67.1",
+    "uvicorn>=0.40.0",
+
+    # FastAPI form uploads (UploadFile / multipart/form-data)
+    "python-multipart>=0.0.20",
+
+    # doubaoasr (vendored from doubaoime-asr)
+    # NOTE: `miniaudio` requires native build on Windows (MSVC). We avoid it by
+    # sending 16kHz/mono/16-bit WAV from frontend and handling PCM directly.
+    "cryptography>=42.0.0",
+    "opuslib>=3.0.1",
+    "protobuf>=6.33.5",
+    "pydantic>=2.12.5",
+    "requests>=2.32.5",
+    "websockets>=12.0",
+
+    # libopus bootstrap on Windows (extract msys2 .pkg.tar.zst)
+    "zstandard>=0.24.0",
+]
+
+[project.scripts]
+voice-chat = "voice_chat:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
